@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyBank</title>
+
+  <!-- Bootstrap CSS -->
+  <link 
+    rel="stylesheet" 
+    href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" 
+    integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" 
+    crossorigin="anonymous">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Ton CSS -->
+  <link rel="stylesheet" href="CSS/normalize.css">
+  <link rel="stylesheet" href="CSS/style.css">
+
+  <!-- Scripts Bootstrap -->
+  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.7/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.min.js"></script>
+</head>
+<body>
+  <style>
+   /* Dropdown Button */
+.dropbtn {
+  background-color: #282749;
+  color: white;
+  padding: 16px;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+}
+
+/* Dropdown button on hover & focus */
+.dropbtn:hover, .dropbtn:focus {
+  background-color: #282749;
+}
+
+/* The container <div> - needed to position the dropdown content */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* Dropdown Content (Hidden by Default) */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #f1f1f1;
+  min-width: 160px;
+  
+  z-index: 1;
+}
+
+/* Links inside the dropdown */
+.dropdown-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+/* Change color of dropdown links on hover */
+
+
+/* Show the dropdown menu (use JS to add this class to the .dropdown-content container when the user clicks on the dropdown button) */
+.show {display:block;}
+  </style>
+  <header>
+    <div class="logo">       
+      <a href="index.php" style="color: var( --gold);text-decoration: none;">MyBank</a>
+    
+    </div>
+    <nav>
+      <a href="index.html">Accueil</a>
+
+                <?php if ($userRole != 'guest'): ?>
+          
+            <a href="contact.html" style="color: #ffffff">Contact</a>          
+          
+            
+          
+          <?php if ($userRole == admin): ?>
+          
+            <li class="nav-item">
+            <div class="dropdown">
+  <button onclick="myFunction()" class="dropbtn" style="padding-top:7px">Dashboard</button>
+  <div id="myDropdown" class="dropdown-content">
+    <a href="">Compte Enmployee</a>
+    <a href="">Compte Client</a>
+    <a href="">Paiement</a>
+    <a href="">transaction</a>
+  </div>
+</div></li>
+          
+          
+          <form action="logout.php">
+            <button class="btn "  onclick="" style="color:#ffffff"><li class="nav-item">Deconnexion</li></button>
+          </form>
+          
+          <?php endif; ?>
+          <?php if ($userRole == 2): ?>
+            
+            <a  href="" ></a>
+            <a href="contact.html" >Contact</a>
+          <form action="logout.php">
+            <button class="btn "  onclick="" style="color:#ffffff;">
+          <li class="nav-item">Deconnexion</button></li>
+          </form>
+          
+          
+            <a class="nav-link" href="profile_employe" style="color: #ffffff"><i class="nav-item fa-regular fa-user"></i></a>
+          
+         
+          <?php elseif ($userRole == 3): ?>
+            <a  href="compte.html" style="color: #ffffff">Compte</a>       
+            <a  href="paiement.html" style="color: #ffffff">Paiement</a>          
+            <a  href="transaction.html" style="color: #ffffff">transaction</a>
+            <a  href="contact.html" style="color: #ffffff">Contact</a>
+    
+            <form action="logout.php">
+           <button class="btn "style=" color:#ffffff;"><li class="nav-item">Deconnexion</li></button>
+         </form>
+
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Bienvenue à <span>MyBank</span></h1>
+      <p>Gérez vos comptes, effectuez vos paiements et suivez vos transactions en toute sécurité.</p>
+        <center><a onclick="showLoginForm()"  class="btn btn- color:var(--gold)">Se connecter</a>
+    </center></div>
+
+    <div class="hero-image">
+      <img src="image/image.jpg" alt="Illustration bancaire moderne">
+    </div>
+  </section>
+
+<!-- FORMULAIRES MYBANK -->
+<div class="allforms-container">
+
+  <!-- LOGIN -->
+  <div id="loginForm" class="form-container" style="display: none;">
+    <div class="form-bord">
+      <h2 style="color: black;">Se connecter à MyBank</h2>
+      <div class="closebtn">
+        <i class="fa-solid fa-xmark" onclick="closeform()"></i>
+      </div>
+      <form id="loginForm" action="login.php" method="POST">
+        <div class="form-group">
+          <input type="text" class="form-control" name="login" placeholder="Votre identifiant" required>
+        </div>
+        <div class="form-group">
+          <input type="password" class="form-control" name="passwrd" placeholder="Mot de passe" required>
+        </div>
+        <div id="loginOptions">
+          <button type="submit" class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> Se connecter</button>
+          <button type="button" onclick="showSignupOptions()" class="btn btn-secondary"><i class="fas fa-user-plus"></i> Créer un compte</button>
+        </div>
+      </form>
+      <p id="forgotPasswordLink">
+        <a href="#" onclick="showForgotPasswordForm()">Mot de passe oublié ?</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- SIGNUP OPTIONS -->
+  <div id="signupOptions" class="form-container" style="display: none;">
+    <div class="form-bord text-center">
+      <h3 style="color: black;">Créer un compte MyBank</h3>
+      <div class="gobackbtn">
+        <i class="fa-solid fa-arrow-left" onclick="goback()"></i>
+      </div>
+      <button onclick="showClientSignupForm()" class="btn btn-primary my-2">
+        <i class="fas fa-user"></i> Client
+      </button>
+      <button onclick="showEmployeeSignupForm()" class="btn btn-primary my-2">
+        <i class="fas fa-user-tie"></i> Employé
+      </button>
+    </div>
+  </div>
+
+  <!-- CLIENT SIGNUP -->
+  <div id="clientSignupForm" class="form-container" style="display: none;">
+    <div class="form-bord">
+      <h2 style="color: black;">Créer un compte client</h2>
+      <div class="closebtn">
+        <i class="fa-solid fa-xmark" onclick="closeClientForm()"></i>
+      </div>
+      <div class="gobackbtn">
+        <i class="fa-solid fa-arrow-left" onclick="goback()"></i>
+      </div>
+
+      <form id="clientSignupForm" action="connecter.php" method="POST">
+        <input type="hidden" name="form_type" value="client_signup">
+
+        <div class="form-group">
+          <div class="nompre">
+            <input type="text" class="form-control" placeholder="Nom" name="cl_nom" required>
+            <input type="text" class="form-control" placeholder="Prénom" name="cl_prenom" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <input type="email" class="form-control" placeholder="Adresse e-mail" name="cl_email" required>
+        </div>
+
+        <div class="form-group">
+          <input type="text" class="form-control" placeholder="Numéro de compte bancaire" name="cl_num_compte" required>
+        </div>
+
+        <div class="form-group">
+          <input type="text" class="form-control" placeholder="Identifiant" name="cl_identifiant" required>
+        </div>
+
+        <div class="form-group">
+          <input type="password" class="form-control" placeholder="Mot de passe" name="cl_password" required>
+        </div>
+
+        <div class="form-group">
+          <input type="password" class="form-control" placeholder="Confirmer le mot de passe" name="cl_confirm_password" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary"><i class="fas fa-user-plus"></i> Créer mon compte</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- EMPLOYÉ SIGNUP -->
+  <div id="employeeSignupForm" class="form-container" style="display: none;">
+    <div class="form-bord">
+      <h2 style="color: black;">Créer un compte employé</h2>
+      <div class="closebtn">
+        <i class="fa-solid fa-xmark" onclick="closeEmployeeForm()"></i>
+      </div>
+      <div class="gobackbtn">
+        <i class="fa-solid fa-arrow-left" onclick="goback()"></i>
+      </div>
+
+      <form id="employeeSignupForm" action="connecter.php" method="POST">
+        <input type="hidden" name="form_type" value="employee_signup">
+
+        <div class="form-group">
+          <div class="nompre">
+            <input type="text" class="form-control" placeholder="Nom" name="emp_nom" required>
+            <input type="text" class="form-control" placeholder="Prénom" name="emp_prenom" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <input type="email" class="form-control" placeholder="Adresse e-mail professionnelle" name="emp_email" required>
+        </div>
+
+        <div class="form-group">
+          <input type="text" class="form-control" placeholder="Identifiant interne" name="emp_identifiant" required>
+        </div>
+
+        <div class="form-group">
+          <input type="password" class="form-control" placeholder="Mot de passe" name="emp_password" required>
+        </div>
+
+        <div class="form-group">
+          <input type="password" class="form-control" placeholder="Confirmer le mot de passe" name="emp_confirm_password" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary"><i class="fas fa-user-plus"></i> Créer mon compte</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FORGOT PASSWORD -->
+  <div id="forgotPasswordForm" class="form-container" style="display: none;">
+    <div class="form-bord">
+      <h2>Mot de passe oublié</h2>
+      <div class="gobackbtn">
+        <i class="fa-solid fa-arrow-left" onclick="goback()"></i>
+      </div>
+      <div class="closebtn">
+        <i class="fa-solid fa-xmark" onclick="closeform2()"></i>
+      </div>
+
+      <form action="forgot_password.php" method="POST">
+        <div class="form-group">
+          <input type="email" class="form-control" name="email1" placeholder="Adresse e-mail" required>
+        </div>
+        <button type="submit" class="btn btn-primary"><i class="fas fa-key"></i> Réinitialiser</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPT -->
+<script>
+const loginForm = document.getElementById('loginForm');
+const signupOptions = document.getElementById('signupOptions');
+const clientSignupForm = document.getElementById('clientSignupForm');
+const employeeSignupForm = document.getElementById('employeeSignupForm');
+const forgotPasswordForm = document.getElementById('forgotPasswordForm');
+
+function showLoginForm() {
+  loginForm.style.display = 'block';
+  signupOptions.style.display = 'none';
+  clientSignupForm.style.display = 'none';
+  employeeSignupForm.style.display = 'none';
+  forgotPasswordForm.style.display = 'none';
+}
+
+function closeform() { loginForm.style.display = 'none'; }
+
+function showSignupOptions() {
+  loginForm.style.display = 'none';
+  signupOptions.style.display = 'block';
+}
+
+function showClientSignupForm() {
+  signupOptions.style.display = 'none';
+  clientSignupForm.style.display = 'block';
+}
+
+function showEmployeeSignupForm() {
+  signupOptions.style.display = 'none';
+  employeeSignupForm.style.display = 'block';
+}
+
+function showForgotPasswordForm() {
+  loginForm.style.display = 'none';
+  forgotPasswordForm.style.display = 'block';
+}
+
+function goback() {
+  showLoginForm();
+}
+
+function closeClientForm() { clientSignupForm.style.display = 'none'; }
+function closeEmployeeForm() { employeeSignupForm.style.display = 'none'; }
+function closeform2() { forgotPasswordForm.style.display = 'none'; }
+</script>
+
+
+ <!-- WHY US STYLE -->
+
+<div class="why-us d-flex align-items-center pt-4" style="background-color: #ffffff;">
+  <div class="container">
+      <div class="section-title-div">
+        <h2 class="section-title">Nos Services</h2>
+      </div>
+     
+      <div class="row my-3">
+          <div class="col-md-4">
+          <div class="flip-card">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <div class="card-block">
+                      <i class="fa-solid fa-wallet "class="why-us-icons mb-3" style="font-size: 100px; color: #110d48; margin-top: 50px;"></i>
+                    </div>
+                  </div>
+                <div class="flip-card-back">
+                  <div class="card text-center h-100 why-us-card" style="background-color:  #282749;">
+                      <div class="card-block">
+                        <i class="fa-solid fa-wallet"class="why-us-icons mb-3" style="font-size: 50px; color: #ffffff;" ></i>
+                        <h4 class="card-title">Gestion des Comptes</h4>
+                      </div>
+                      <div class="row px-2 no-gutters">
+                        <p>Accédez à tous vos comptes en ligne, consultez vos soldes et vos historiques en toute sécurité, 
+                           où que vous soyez.
+                        </p>
+                      </div>
+                    </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+              <div class="flip-card">
+                  <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                      <div class="card-block">
+                          <i class="fa-solid fa-credit-card"class="why-us-icons mb-3" style="font-size: 100px; color: #110d48; margin-top: 50px;"></i>
+                      </div>
+                    </div>
+                    <div class="flip-card-back">
+                      <div class="card text-center h-100 why-us-card" style="background-color:  #282749;">
+                          <div class="card-block">
+                            <i class="fa-solid fa-credit-card"class="why-us-icons mb-3" style="font-size: 50px; color: #ffffff;"></i>
+                            <h4 class="card-title">Paiements Sécurisés</h4>
+                          </div>
+                          <div class="row px-2 no-gutters">
+                            <p>Effectuez vos paiements, transferts et recharges rapidement avec un haut niveau de sécurité 
+                               et de confidentialité.
+                            </p>
+                          </div>
+                      </div>
+                    </div>
+                  </div>
+               </div>
+            </div>
+
+              <div class="col-md-4">
+                  <div class="flip-card">
+                      <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                          <div class="card-block">
+                              <i class="fa-solid fa-chart-line"class="why-us-icons mb-3" style="font-size: 100px; color: #110d48; margin-top: 50px;"></i>
+                            </div>
+                          </div>
+                        <div class="flip-card-back">
+                          <div class="card text-center h-100 why-us-card" style="background-color:  #282749;">
+                              <div class="card-block">
+                                <i class="fa-solid fa-chart-line"class="why-us-icons mb-3" style="font-size: 50px; color: #ffffff;"></i>
+                                <h4 class="card-title">Suivi des Transactions</h4>
+                              </div>
+                              <div class="row px-2 no-gutters">
+                                <p>
+                               Analysez vos dépenses et visualisez vos transactions en temps réel grâce à un tableau clair et intuitif.
+                                  </p>
+                              </div>
+                            </div>
+                        </div>
+                      </div>
+                    </div>
+              </div>
+      </div>
+  </div>
+</div>
+
+<!-- end WHY US STYLE -->
+
+<div class="container py-5">
+    <div class="text-center mb-4">
+      <h2 class="fw-bold" style="border-left: 4px solid var(--gold); padding-left: 10px; display: inline-block;">Contactez nous</h2>
+      <p class="text-muted mt-3">
+        Si vous avez des questions ou des problèmes, n'hésitez pas à nous contacter.
+      </p>
+    </div>
+
+    <div class="row align-items-center g-4">
+      <!-- Image -->
+      <div class="col-lg-6 text-center">
+        <img src="image/image2.png" alt="Illustration contact" class="img-fluid" style="max-width: 450px;">
+      </div>
+
+      <!-- Formulaire -->
+      <div class="col-lg-6">
+        <form>
+          <!-- Nom complet -->
+          <div class="mb-3">
+            <label for="name" class="form-label">Nom complet <span style="color: var(--gold);">*</span></label>
+            <input type="text" class="form-control" id="name" placeholder="Entrez votre nom complet" required>
+          </div>
+
+          <!-- E-mail -->
+          <div class="mb-3">
+            <label for="email" class="form-label">E-mail <span style="color: var(--gold);">*</span></label>
+            <input type="email" class="form-control" id="email" placeholder="exemple@email.com" required>
+          </div>
+
+          <!-- Sujet -->
+          <div class="mb-3">
+            <label for="subject" class="form-label">Sujet <span style="color: var(--gold);">*</span></label>
+            <input type="text" class="form-control" id="subject" placeholder="Sujet de votre message" required>
+          </div>
+
+          <!-- Message -->
+          <div class="mb-3">
+            <label for="message" class="form-label">Comment pouvons-nous vous aider ? <span style="color: var(--gold);">*</span></label>
+            <textarea class="form-control" id="message" rows="4" placeholder="Écrivez votre message ici..." required></textarea>
+          </div>
+
+          <!-- Bouton Envoyer -->
+          <button type="submit" class="btn color:var(--nav-dark)" style="background-color: var(--gold);">
+            Envoyer <i class="fa-solid fa-paper-plane ms-2"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <!-- start footer-->
+  <footer>
+    <div class="container">
+    <div class="main-content">
+      <div class="left box">
+        <h2>À PROPOS</h2>
+        <div class="content pt-3">
+          <p>
+         MyBank est une banque en ligne moderne et sécurisée qui vous permet de gérer vos comptes, 
+         effectuer vos paiements et suivre vos transactions en toute simplicité, où que vous soyez.</p>
+        </p>
+         
+        </div>
+      </div>
+
+      <div class="center box">
+        <h2>RESEAUX SOCIAUX</h2>
+        <div class="content pt-3">
+          <div>           
+              <a target="_blanc" href="" class="fab fa-facebook-f" style="color: #ffffff;"><span id="rs">MyBank</span></a>
+          </div>
+          <div class="pt-1">
+            <a target="_blanc" href=""class="fab fa-instagram" style="color: #ffffff;"><span id="rs" >MyBank</span></a>
+          </div>
+          <div class="pt-1">
+            <a target="_blanc" href="" class="fab fa-twitter" style="color: #ffffff;"><span id="rs">MyBank</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="right box">
+        <h2>SERVICE </h2>
+        <div class="content">
+          <p class="text-light"> <i class="fas fa-headset" style="font-size: 35px;margin-right: 5px;color: var(--gold);"></i>
+            Si vous souhaitez des informations sur quelque chose, n'hésitez pas à nous contacter. </p>
+        </div>
+      </div>
+    </div>
+    <div class="bottom">
+      <center>
+        
+        <span class="far fa-copyright"></span><span> 2026
+           </span> 
+      </center>
+    </div>
+  </div>
+  </footer>
+
+<!-- Font Awesome -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+
+
+</body>
+</html>
